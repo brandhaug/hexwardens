@@ -139,10 +139,9 @@ describe('native auth callback path redaction', () => {
 				`https://web.example/api/auth/${suffix}?token=SYNTHETIC_QUERY_TOKEN`
 			)
 		})
-		const observedStatus = await result.then(
-			(response) => response.status,
-			() => 0
-		)
+		const observedStatus = await result
+			.then((response) => response.status)
+			.catch(() => 0)
 		expect(observedStatus).toBe(status)
 		expect(log).toHaveBeenCalledTimes(1)
 		expect(JSON.stringify(log.mock.calls)).not.toContain('SYNTHETIC')

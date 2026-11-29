@@ -84,14 +84,17 @@ export function useOfflineMatch(
 			initialState,
 			commitLocally
 		})
-		void match.ready().then(
-			() => {
-				if (active) {
-					setLoad({ kind: 'ready', match })
+		void match
+			.ready()
+			.then(() => true)
+			.catch(() => false)
+			.then((ready) => {
+				if (ready) {
+					if (active) {
+						setLoad({ kind: 'ready', match })
+					}
+					return null
 				}
-				return null
-			},
-			() => {
 				match.destroy()
 				if (active) {
 					setLoad({
@@ -101,8 +104,7 @@ export function useOfflineMatch(
 					})
 				}
 				return null
-			}
-		)
+			})
 		return () => {
 			active = false
 			match.destroy()

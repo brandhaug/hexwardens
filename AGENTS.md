@@ -17,6 +17,7 @@ Use [CONTEXT.md](CONTEXT.md) for domain terms, [ARCHITECTURE.md](ARCHITECTURE.md
 ## Working conventions
 
 - Use pnpm. Dependency versions live in the root `pnpm-workspace.yaml` catalog; workspace manifests use `catalog:`. Run `pnpm install` after version changes.
+- After a change, run `pnpm run test:affected` (Vitest `--since-last-run`). Before opening a PR, run `pnpm run test:changed` (tests affected by changes against `origin/master`). Run the full `pnpm run test` once before finishing; `pnpm run check` includes it.
 - Run `pnpm run check` before committing and `pnpm run validate` before handoff. Report blocked checks honestly. Formatting uses oxfmt; lint uses oxlint; typecheck includes TypeScript 7 and native Effect diagnostics.
 - Commits and PR titles use Conventional Commits. Install hooks with `pnpm install`; pre-commit formats staged files and commit-msg checks the subject. Fill the PR template from the final diff and observed results. Squash merges use the PR title.
 - Kebab-case files, direct module imports, no new barrels or type assertions. Use type guards. Follow existing module ownership rather than introducing parallel helpers.

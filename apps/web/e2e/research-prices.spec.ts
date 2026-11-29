@@ -4,7 +4,6 @@ import { createFixtureMatch, installSavedMatch } from './saved-match-fixture'
 // Failure cases: the panel silently uses a one-village price, a player with
 // seven gold can attempt an eight-gold purchase, or the displayed eight-gold
 // purchase deducts a different amount than the authoritative planner.
-// oxlint-disable-next-line vitest/prefer-each -- Playwright uses parameterized test registration, not Vitest test.each.
 for (const money of [7, 8]) {
 	test(`two villages price tier-two research at eight gold with ${money} available`, async ({
 		page

@@ -19,9 +19,9 @@ runs:
         installer="$(mktemp)"
         trap 'rm -f "$installer"' EXIT
         # The public bootstrap changes independently of the pinned CLI release.
-        curl -fsSL https://raw.githubusercontent.com/voidzero-dev/vite-plus/fc287d7b1c0dc008dbc65d1d2b2f51a44e2a5ea4/packages/cli/install.sh -o "$installer" # v1.0.0
-        echo 'e79e48da3b2817c179f581c943e2e1ccf0c690d32d0ed11b8cbfbebd7196918f  '"$installer" | shasum -a 256 -c -
-        VP_VERSION=1.0.0 VP_NODE_MANAGER=yes VP_PM_MANAGER=yes \
+        curl -fsSL https://raw.githubusercontent.com/voidzero-dev/vite-plus/374262589fa191b7ff1bb047b763f7ef86991fad/packages/cli/install.sh -o "$installer" # v1.8.0
+        echo '5d360005c321fedb48d5a6dafb4e22e6ffc8d5a03e1b3aa3d7ee1c88f9ced3a9  '"$installer" | shasum -a 256 -c -
+        VP_VERSION=1.8.0 VP_NODE_MANAGER=yes VP_PM_MANAGER=yes \
           VP_BIN_DIR="$HOME/.local/share/vite-plus/bin" \
           VP_DATA_DIR="$HOME/.local/share/vite-plus" \
           VP_CACHE_DIR="$HOME/.cache/vite-plus" bash "$installer"
