@@ -26,6 +26,8 @@
 		"db:migrate:remote": "pnpm -C packages/db db:migrate:remote",
 		"fallow": "fallow",
 		"test": "vp run --filter '**' --filter '!hexwardens' test && pnpm run test:scripts",
+		"test:affected": "vp run --no-cache --filter '**' --filter '!hexwardens' --filter '!@hexwardens/infra' test --since-last-run && pnpm -C infra test && pnpm run test:scripts --since-last-run",
+		"test:changed": "vp run --no-cache --filter '**' --filter '!hexwardens' --filter '!@hexwardens/infra' test --changed origin/master && pnpm -C infra test && pnpm run test:scripts --changed origin/master",
 		"dead-code": "fallow dead-code --fail-on-regression",
 		"check": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run dead-code && pnpm run test",
 		"validate": "pnpm run check && pnpm run build && pnpm run infra:check && pnpm run db:migrate:local && CI=1 pnpm run test:e2e",

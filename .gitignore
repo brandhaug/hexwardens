@@ -57,3 +57,4 @@ apps/web/storybook-static/
 
 # Local operator credentials and validation output
 /artifacts/
+.vitest/

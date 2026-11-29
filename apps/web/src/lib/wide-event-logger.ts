@@ -241,25 +241,15 @@ export function runWithRequestWideEvent<A, E, R>(
 ): Promise<A> {
 	const diagnostics = newDiagnostics()
 	const start = Date.now()
-	return providerContext
-		.run(diagnostics, () =>
-			run(observeRequest(request, event, diagnostics, start, effect))
-		)
-		.then(
-			(value) => {
-				Effect.runSync(
-					completionEvent(
-						request,
-						event,
-						start,
-						diagnostics,
-						Exit.succeed(value),
-						null
-					).pipe(Effect.provide(wideEventLoggerLayer))
-				)
-				return value
-			},
-			(cause: unknown) => {
+	return (
+		providerContext
+			.run(diagnostics, () =>
+				run(observeRequest(request, event, diagnostics, start, effect))
+			)
+			// The failure handler sees only the host rejection: it rethrows, so the
+			// success handler below never runs after it, and a failed success log is
+			// not reported as a request failure.
+			.catch((cause: unknown) => {
 				Effect.runSync(
 					completionEvent(
 						request,
@@ -272,8 +262,21 @@ export function runWithRequestWideEvent<A, E, R>(
 				)
 				// oxlint-disable-next-line effect/noThrowStatement -- Preserve the host Promise rejection unchanged after logging; this is not an Effect error conversion.
 				throw cause
-			}
-		)
+			})
+			.then((value) => {
+				Effect.runSync(
+					completionEvent(
+						request,
+						event,
+						start,
+						diagnostics,
+						Exit.succeed(value),
+						null
+					).pipe(Effect.provide(wideEventLoggerLayer))
+				)
+				return value
+			})
+	)
 }
 
 /** Better Auth diagnostics are bounded metadata on the owning request. */

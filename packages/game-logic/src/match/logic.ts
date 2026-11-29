@@ -481,10 +481,7 @@ export function createMatchLogic(deps: MatchLogicDeps): MatchLogic {
 			}
 			return prepareCommand(cmd, expectedState)
 		})
-		commitQueue = committed.then(
-			() => undefined,
-			() => undefined
-		)
+		commitQueue = committed.catch(() => undefined).then(() => undefined)
 		// Bot resolution re-enters the queue; never await it inside the commit lock.
 		return committed.then(async (result) => {
 			await Promise.all(result?.pendingBotTurns ?? [])

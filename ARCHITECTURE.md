@@ -91,7 +91,7 @@ Drizzle ORM schema and SQL migrations for D1 `hexwardens-db`. Exports `./schema`
 - **Local:** `pnpm install`, `pnpm run dev` (or `pnpm run dev:web`). Web on `http://localhost:3001`; game-server via `wrangler dev`.
 - **Tests:** Vite+ bundled Vitest (globals on), `@testing-library/react` for web components, Miniflare D1 integration tests, and Node infrastructure checks. Shared game fixtures live under `packages/game-logic/src/test/`. Playwright in `apps/web/e2e` covers auth/security, multiplayer admission, offline bot turns, keyboard dialogs and rendered boards.
 - **Tooling:** Vite+ Oxlint/Oxfmt, Fallow with a zero-debt gate, strict TypeScript 7 and native Effect diagnostics. Shared target ES2023. `.githooks/pre-commit` formats staged files; CI runs the complete quality gates.
-- **Package manager:** pnpm 12.6.0 + Vite+ 1.0.0. Versions live in root `pnpm-workspace.yaml` `catalog`; apps reference via `"catalog:"`.
+- **Package manager:** pnpm 12.6.0 + Vite+ 1.8.0. Versions live in root `pnpm-workspace.yaml` `catalog`; apps reference via `"catalog:"`.
 
 ## Glossary
 
